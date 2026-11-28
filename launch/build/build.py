@@ -24,7 +24,7 @@ if '--skip-render' not in sys.argv:
     try: subprocess.run(['node','prerender.js',RAW+'plan.json',RAW],check=True,env=dict(os.environ,PR_BASE='http://localhost:8766/'))
     finally: srv.kill()
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
-shutil.copytree(SRC+'_blob',OUT+'_blob'); shutil.copy(SRC+'support.js',OUT+'support.js'); shutil.copy('site.js',OUT+'site.js')
+shutil.copytree(SRC+'_blob',OUT+'_blob'); shutil.copy(SRC+'support.js',OUT+'support.js'); shutil.copy('site.js',OUT+'site.js'); shutil.copy('track.js',OUT+'track.js')
 unknown=set()
 def mapurl(m):
     f=m.group(2)
@@ -56,7 +56,8 @@ def finish_static(h,url,extra_head=''):
     h=re.sub(r' data-dc-tpl="\d+"','',h)
     h=fixlinks(h)
     can='<link rel="canonical" href="%s%s">'%(DOMAIN,url)
-    h=h.replace('</head>',can+extra_head+'<script src="/site.js" defer></script></head>',1)
+    GA_TAG='' if STAGING else '<script async src="https://www.googletagmanager.com/gtag/js?id=G-GWN9VGM4BN"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag(\'js\',new Date());gtag(\'config\',\'G-GWN9VGM4BN\');</script>'
+    h=h.replace('</head>',can+extra_head+GA_TAG+'<script src="/track.js" defer></script><script src="/site.js" defer></script></head>',1)
     return h
 written=[]
 def write(url,h):
@@ -74,7 +75,7 @@ for i,r in enumerate(plan):
             sp=SHOPD.get(f); pr=(' | From $%.2f'%sp['f']) if sp else ''
             s=re.sub(r'<title>.*?</title>','<title>Order %s Online%s | Fly Visuals</title>\n<meta name="description" content="%s">'%(t,pr,d),s,1)
         s=fixlinks(s)
-        s=s.replace('</head>','<link rel="canonical" href="%s%s"></head>'%(DOMAIN,url),1)
+        s=s.replace('</head>','<link rel="canonical" href="%s%s">'%(DOMAIN,url)+('' if STAGING else '<script async src="https://www.googletagmanager.com/gtag/js?id=G-GWN9VGM4BN"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag(\'js\',new Date());gtag(\'config\',\'G-GWN9VGM4BN\');</script>')+'<script src="/track.js" defer></script></head>',1)
         write(url,s); continue
     h=re.sub(r' data-dc-tpl="\d+"','',open(RAW+str(i)+'.html').read())
     extra=''
@@ -111,7 +112,7 @@ open(OUT+'404.html','w').write(four)
 red=['# old site → new site (301)']+[l.rstrip() for l in open(SRC+'launch/_redirects') if l.strip() and not l.startswith('#')]
 red+=['# design file names → clean URLs']+['/%s  %s  301'%(f,u) for f,u in URL.items() if f.endswith('.dc.html') and f not in ('Header.dc.html','Footer.dc.html','ShopProduct.dc.html')]
 open(OUT+'_redirects','w').write('\n'.join(red)+'\n')
-hd='/images/*\n  Cache-Control: public, max-age=31536000, immutable\n/site.js\n  Cache-Control: public, max-age=86400\n/support.js\n  Cache-Control: public, max-age=86400\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
+hd='/images/*\n  Cache-Control: public, max-age=31536000, immutable\n/site.js\n  Cache-Control: public, max-age=86400\n/track.js\n  Cache-Control: public, max-age=86400\n/support.js\n  Cache-Control: public, max-age=86400\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
 if STAGING: hd='/*\n  X-Robots-Tag: noindex\n'+hd
 open(OUT+'_headers','w').write(hd)
 open(OUT+'robots.txt','w').write(('User-agent: *\nDisallow: /\n' if STAGING else 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n'%DOMAIN))

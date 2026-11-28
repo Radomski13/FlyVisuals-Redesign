@@ -97,6 +97,14 @@ def schema(s,url):
     if qa: out.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa})
     return ''.join('<script type="application/ld+json" data-fv-seo>%s</script>'%json.dumps(o,ensure_ascii=False) for o in out)
 
+LEADF=['lead_source','lead_medium','lead_campaign','lead_term','lead_content','gclid','fbclid','referrer','landing_page','page_url']
+def leadfields(s):
+    # hidden source fields on every Netlify form, so Netlify registers and stores them
+    def add(m):
+        tag=m.group(0)
+        return tag+''.join('<input type="hidden" name="%s" value="">'%k for k in LEADF)
+    if 'name="lead_source"' in s: return s
+    return re.sub(r'<form[^>]*data-netlify="true"[^>]*>',add,s)
 def layoutfix(s):
     # start with mobile menu closed and FAQs (except first) closed, so nothing jumps when site.js runs
     s=re.sub(r'(<nav aria-label="Mobile" data-fv-menu=""[^>]*style="[^"]*?)display: flex;',r'\1display: none;',s,count=1)
@@ -147,6 +155,7 @@ for root,_,fs in os.walk(OUT):
             s=s.replace('<title>','<meta name="robots" content="noindex"><title>',1)
         if not runtime:
             s=layoutfix(s)
+            s=leadfields(s)
             s=imgfix(s)
             s=re.sub(r'<script type="application/ld\+json" data-fv-seo>.*?</script>','',s,flags=re.S)
             sc=schema(s,url)
