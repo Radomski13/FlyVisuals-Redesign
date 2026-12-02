@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
 const plan = JSON.parse(fs.readFileSync(process.argv[2])); const out = process.argv[3];
 const BASE = process.env.PR_BASE || 'http://localhost:8765/';
 (async () => {
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const b = await chromium.launch({executablePath: process.env.CHROME_PATH || undefined}); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const errs = []; let n = 0;
   const work = async (items) => {
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(p.url() + ' ' + e.message));
