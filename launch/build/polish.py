@@ -5,11 +5,15 @@ import os,re,json,html,sys
 from PIL import Image
 OUT=sys.argv[1] if len(sys.argv)>1 else '/home/claude/flyvisuals-live/'
 DOMAIN='https://flyvisualsfl.com'
-TITLES={'/privacy-policy/':'Privacy Policy | Fly Visuals','/terms/':'Terms of Service | Fly Visuals','/return-policy/':'Return & Refund Policy | Fly Visuals','/shipping-policy/':'Shipping & Pickup Policy | Fly Visuals','/about/':'About Fly Visuals | Sign & Wrap Shop in Port Richey, FL','/blog/':'Sign & Wrap Tips | Fly Visuals Blog','/contact/':'Request a Free Quote | Fly Visuals',
+TITLES={'/locations/tampa/':'Custom Signs in Tampa, FL - Sign Company','/locations/clearwater/':'Custom Signs in Clearwater, FL - Sign Company','/locations/port-richey/':'Custom Signs in Port Richey, FL - Sign Company','/locations/wesley-chapel/':'Custom Signs in Wesley Chapel, FL - Sign Company','/privacy-policy/':'Privacy Policy | Fly Visuals','/terms/':'Terms of Service | Fly Visuals','/return-policy/':'Return & Refund Policy | Fly Visuals','/shipping-policy/':'Shipping & Pickup Policy | Fly Visuals','/about/':'About Fly Visuals | Sign & Wrap Shop in Port Richey, FL','/blog/':'Sign & Wrap Tips | Fly Visuals Blog','/contact/':'Request a Free Quote | Fly Visuals',
 '/financing/':'Sign & Wrap Financing with Snap | Fly Visuals','/gallery/':'Sign & Wrap Gallery | Fly Visuals Projects','/industries/':'Signs & Wraps by Industry | Fly Visuals',
 '/locations/':'Service Area: Pasco, Pinellas & Hillsborough | Fly Visuals','/our-process/':'Our Sign & Wrap Process | Fly Visuals','/products/':'Order Signs, Banners & Stickers Online | Fly Visuals',
 '/signs-and-graphics/':'Signs, Wraps & Graphics | All Products | Fly Visuals','/thanks/':'Thanks for Your Request | Fly Visuals','/services/':'Printing, Design & Sign Repair Services | Fly Visuals'}
-DESC={'/about/':'Fly Visuals is a local sign and wrap shop in Port Richey, FL. We design, print and install business signs, vehicle wraps and graphics across Tampa Bay.',
+DESC={'/locations/tampa/':'Custom signs in Tampa, FL from a local sign company. Business signs, vehicle wraps, window graphics and banners, designed and installed in-house.',
+'/locations/clearwater/':'Custom signs in Clearwater, FL from a local sign company. Business signs, vehicle wraps, window graphics and banners, designed and installed in-house.',
+'/locations/port-richey/':'Custom signs in Port Richey, FL from a local sign company. Business signs, vehicle wraps, window graphics and banners, designed and installed in-house.',
+'/locations/wesley-chapel/':'Custom signs in Wesley Chapel, FL from a local sign company. Business signs, vehicle wraps, window graphics and banners, designed and installed in-house.',
+'/about/':'Fly Visuals is a local sign and wrap shop in Port Richey, FL. We design, print and install business signs, vehicle wraps and graphics across Tampa Bay.',
 '/blog/':'Tips and guides on business signs, vehicle wraps, permits and pricing from the Fly Visuals team in Port Richey, FL.',
 '/contact/':'Request a free quote for signs, vehicle wraps, banners or printing. Fly Visuals replies within one business day. Port Richey, FL.',
 '/financing/':'Get your sign or wrap now and pay over time with Snap Finance, up to 12 months interest free. Fly Visuals, Port Richey, FL.',
