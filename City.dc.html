@@ -146,6 +146,36 @@ class Component extends DCLogic {
         areas: ['US-19 business corridor', 'Ridge Road', 'Downtown Port Richey', 'Grand Boulevard'],
         nearby: ['New Port Richey', 'Hudson', 'Holiday', 'Trinity'],
         work: ['29c1b327d1eeb8fd2211ba4cde29ce46', 'c6649eaea9e843e40a6b67ef7fc0b9d4', '0379af1112497d904ec5f576ce4e6e96', '75dbb44a7fead5f130cba2a22e75cbca'] },
+      'new-port-richey': { name: 'New Port Richey', county: 'Pasco', shop: 'port-richey', file: 'City-New-Port-Richey.dc.html', noLocal: true, distance: 'Minutes from our Port Richey shop',
+        intro: 'From downtown Main Street to the shops on US-19, we make signs, wraps and window graphics for New Port Richey businesses. Our shop is just up the road on Cormel Street.',
+        areas: ['Downtown (Main Street)', 'US-19', 'Grand Boulevard', 'Little Road'],
+        nearby: ['Port Richey', 'Holiday', 'Trinity', 'Hudson'],
+        work: ['c6649eaea9e843e40a6b67ef7fc0b9d4', '0379af1112497d904ec5f576ce4e6e96', '06efd0b4c4e701379b638ac1bbc10d96', '9525f057bf8e2e90ed05141afa6869bd'] },
+      'trinity': { name: 'Trinity', county: 'Pasco', shop: 'port-richey', file: 'City-Trinity.dc.html', noLocal: true, distance: 'About 15 minutes from our Port Richey shop',
+        intro: 'Car wraps, building signs and fleet graphics for Trinity businesses and families, from the plazas on SR 54 to offices along Little Road.',
+        areas: ['SR 54', 'Little Road', 'Trinity Boulevard', 'Mitchell Boulevard'],
+        nearby: ['New Port Richey', 'Odessa', 'Holiday', 'Land O’ Lakes'],
+        work: ['281bb82066fa8d42a1af0da64fb991f4', '29c1b327d1eeb8fd2211ba4cde29ce46', '9e472123707ac35f201017fc54bea9f0', '75dbb44a7fead5f130cba2a22e75cbca'] },
+      'hudson': { name: 'Hudson', county: 'Pasco', shop: 'port-richey', file: 'City-Hudson.dc.html', noLocal: true, distance: 'About 15 minutes from our Port Richey shop',
+        intro: 'Building signs, window graphics, boat wraps and car wraps for Hudson and Bayonet Point, from US-19 to the waterfront.',
+        areas: ['US-19', 'Bayonet Point', 'SR 52', 'Hudson Avenue'],
+        nearby: ['Port Richey', 'Spring Hill', 'New Port Richey', 'Shady Hills'],
+        work: ['0427d218c27157dd1fdfbd825ee4135e', '5572b28907a156632e1d128c73142dba', '3d3be537c955e6b03114d58b028844fd', 'd7b017a18c5f35fc465080b7dda8b1b0'] },
+      'spring-hill': { name: 'Spring Hill', county: 'Hernando', shop: 'port-richey', file: 'City-Spring-Hill.dc.html', noLocal: true, distance: 'About 25 minutes from our Port Richey shop',
+        intro: 'Window graphics, building signs and vehicle wraps for Spring Hill businesses, from US-19 to Spring Hill Drive and Mariner Boulevard.',
+        areas: ['US-19', 'Spring Hill Drive', 'Mariner Boulevard', 'County Line Road'],
+        nearby: ['Hudson', 'Weeki Wachee', 'Brooksville', 'Port Richey'],
+        work: ['be60f04d14957e31b6d0607ff2269cd0', 'c367a5e6b5e34e6bfe61d61b51d1c52e', '6ccd33fa1f30a3d897309ab5a5c9c819', '0379af1112497d904ec5f576ce4e6e96'] },
+      'odessa': { name: 'Odessa', county: 'Hillsborough', shop: 'tampa', file: 'City-Odessa.dc.html', noLocal: true, distance: 'About 20 minutes from our Tampa shop',
+        intro: 'Vehicle wraps, banners and business signs for Odessa, from Gunn Highway to SR 54 and the Suncoast Parkway.',
+        areas: ['Gunn Highway', 'SR 54', 'Keystone', 'Van Dyke Road'],
+        nearby: ['Trinity', 'Lutz', 'Citrus Park', 'Westchase'],
+        work: ['aac65a0cf9ee229893a9262c630aa944', '2c746e6c4ffeded5659bb31e300b7c67', '31f16217b35a20b3dc14de5ec07db790', '2bc59a3657b701bbb1cbc0b087066e51'] },
+      'tarpon-springs': { name: 'Tarpon Springs', county: 'Pinellas', shop: 'port-richey', file: 'City-Tarpon-Springs.dc.html', noLocal: true, distance: 'About 20 minutes from our Port Richey shop',
+        intro: 'Building signs, boat wraps and vehicle wraps for Tarpon Springs, from the Sponge Docks to downtown Tarpon Avenue and US-19.',
+        areas: ['Sponge Docks', 'Downtown (Tarpon Avenue)', 'US-19', 'Alt. US-19'],
+        nearby: ['Palm Harbor', 'Holiday', 'Trinity', 'Dunedin'],
+        work: ['653d5c533618ba385428442278f22b26', 'b7dd7cfeab907461afc29989841a50c4', '1146554cde15943823eb9bb623460a23', '9e472123707ac35f201017fc54bea9f0'] },
       'clearwater': { name: 'Clearwater', county: 'Pinellas', shop: 'port-richey', file: 'City-Clearwater.dc.html', distance: 'About 40 minutes from our Port Richey shop',
         intro: 'Building signs, fleet wraps and window graphics for Clearwater businesses, from the beach to US-19.',
         areas: ['Downtown (Cleveland Street)', 'Gulf to Bay Boulevard', 'US-19', 'Clearwater Beach'],
@@ -183,7 +213,7 @@ class Component extends DCLogic {
     var c = Object.assign({}, c0, { rt: rv[0], rn: rv[1], upper: c0.name.toUpperCase(), work: c0.work.map(function (id) { return B + id; }) });
     var shop = LOCATIONS[c.shop];
     var services = SERV.map(function (s) {
-      return { name: s.name, label: s.name + ' in ' + c.name, href: s.file.replace('.dc.html', '-' + (c0.prodSfx || c0.file.slice(5, -8)) + '.dc.html'), img: s.img ? B + s.img : '', noImg: !s.img };
+      return { name: s.name, label: s.name + ' in ' + c.name, href: c0.noLocal ? s.file : s.file.replace('.dc.html', '-' + (c0.prodSfx || c0.file.slice(5, -8)) + '.dc.html'), img: s.img ? B + s.img : '', noImg: !s.img };
     });
     var nb = c0.nearby.slice(0, 4);
     var near3 = nb.slice(0, -1).join(', ') + ' and ' + nb[nb.length - 1];
