@@ -45,6 +45,30 @@ body{margin:0}
 </div>
 </div>
 </section>
+<sc-if value="{{c.hasAbout}}" hint-placeholder-val="{{true}}">
+<section style="padding: 80px 24px 8px">
+<div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Montserrat', sans-serif; font-size: clamp(28px, 3vw, 38px); font-weight: 800; color: #111111">Signs and wraps for {{c.name}} businesses</h2>
+<sc-for list="{{c.aboutP}}" as="ap" hint-placeholder-count="2"><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #333333">{{ap}}</p></sc-for>
+<div style="background: #F4F4F4; border-left: 4px solid #DC1A21; border-radius: 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<strong style="font-family: 'Montserrat', sans-serif; font-size: 16px; color: #111111">Sign permits in {{c.name}}</strong>
+<span style="font-size: 16px; line-height: 1.6; color: #333333">{{c.permitText}}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 800; color: #111111">Popular in {{c.name}}</h3>
+<sc-for list="{{c.popular}}" as="pp" hint-placeholder-count="4">
+<a href="{{pp.href}}" style="border: 1px solid #E5E5E5; border-radius: 6px; padding: 16px 18px; text-decoration: none; color: #1A1A1A; display: flex; flex-direction: column; gap: 4px">
+<strong style="font-family: 'Montserrat', sans-serif; font-size: 17px; color: #111111">{{pp.t}}</strong>
+<span style="font-size: 15px; line-height: 1.5; color: #555555">{{pp.d}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
 
 <section style="padding: 88px 24px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
@@ -150,31 +174,55 @@ class Component extends DCLogic {
         intro: 'From downtown Main Street to the shops on US-19, we make signs, wraps and window graphics for New Port Richey businesses. Our shop is just up the road on Cormel Street.',
         areas: ['Downtown (Main Street)', 'US-19', 'Grand Boulevard', 'Little Road'],
         nearby: ['Port Richey', 'Holiday', 'Trinity', 'Hudson'],
+        about: ["New Port Richey has two sides: a walkable downtown around Main Street and Sims Park, and one of the busiest stretches of US-19 in Pasco. Shops, restaurants and breweries downtown need signs that fit the look of the street. Businesses on US-19 need signs big and bright enough to read at 45 mph.", "Our shop is just up the road on Cormel Street, so most New Port Richey jobs are a short drive for our install crew. That means faster site visits, quicker installs and easy repairs if you ever need them."],
+        popular: [{"t": "Channel letters & storefront signs", "d": "Lit letters and building signs for storefronts on US-19 and Main Street.", "f": "Option-Channel-Letter-Signs.dc.html"}, {"t": "Car & truck wraps", "d": "Color change wraps, lettering and fleet graphics, done at our shop minutes away.", "f": "Car-Wraps.dc.html"}, {"t": "Event banners", "d": "Banners and flags for grand openings, festivals and events in Sims Park.", "f": "Banners-Flags.dc.html"}, {"t": "Logo & graphic design", "d": "A new logo or a refresh, designed in-house and ready for signs and shirts.", "f": "Option-Logo-and-Graphic-Design.dc.html"}],
+        permit: "New Port Richey is its own city, so most exterior signs inside city limits are permitted through the City of New Port Richey, not Pasco County. Some New Port Richey mailing addresses are actually in unincorporated Pasco County. We check which one applies to your address and file the paperwork.",
+        faqx: [{"q": "Is your shop close to New Port Richey?", "a": "Yes. Our shop at 8132 Cormel St in Port Richey is a few minutes from downtown New Port Richey. Stop by to see samples and vinyl colors before you decide."}, {"q": "Can you make a sign that fits downtown?", "a": "Yes. We design to the look of your building and check any downtown sign rules before anything is made."}],
         work: ['c6649eaea9e843e40a6b67ef7fc0b9d4', '0379af1112497d904ec5f576ce4e6e96', '06efd0b4c4e701379b638ac1bbc10d96', '9525f057bf8e2e90ed05141afa6869bd'] },
       'trinity': { name: 'Trinity', county: 'Pasco', shop: 'port-richey', file: 'City-Trinity.dc.html', noLocal: true, distance: 'About 15 minutes from our Port Richey shop',
         intro: 'Car wraps, building signs and fleet graphics for Trinity businesses and families, from the plazas on SR 54 to offices along Little Road.',
         areas: ['SR 54', 'Little Road', 'Trinity Boulevard', 'Mitchell Boulevard'],
         nearby: ['New Port Richey', 'Odessa', 'Holiday', 'Land O’ Lakes'],
+        about: ["Trinity is one of the fastest-growing parts of Pasco, with medical offices, plazas and new homes along SR 54 and Little Road. Many businesses here are clinics, professional offices and home service companies. What they ask us for most is clean lobby signs, door and window lettering, and work truck graphics.", "Trinity drivers also come to us for their own cars: color change wraps, chrome deletes, hood and roof wraps and custom decals."],
+        popular: [{"t": "Lobby & office signs", "d": "Logo walls, suite signs and door lettering for offices and clinics.", "f": "Interior-ADA-Signs.dc.html"}, {"t": "Building & plaza signs", "d": "Signs for your spot in a SR 54 or Little Road plaza, built to the plaza's rules.", "f": "Business-Signs.dc.html"}, {"t": "Work truck & van graphics", "d": "Lettering and wraps that turn your service trucks into ads.", "f": "Commercial-Vehicle-Wraps.dc.html"}, {"t": "Color change car wraps", "d": "A new color for your car without touching the paint.", "f": "Car-Wraps.dc.html"}],
+        permit: "Trinity isn't its own city. It's unincorporated Pasco County, so exterior sign permits go through Pasco County. If your plaza or HOA has its own sign rules, we design to those too.",
+        faqx: [{"q": "Do you wrap personal cars for Trinity drivers?", "a": "Yes. We do color change wraps, chrome deletes, hood and roof wraps and custom decals. Cars are wrapped at our Port Richey shop, about 15 minutes away, and most take 2–3 days."}, {"q": "My plaza has sign rules. Can you work with them?", "a": "Yes. Send us the plaza or HOA sign criteria and we'll design to it before anything is made."}],
         work: ['281bb82066fa8d42a1af0da64fb991f4', '29c1b327d1eeb8fd2211ba4cde29ce46', '9e472123707ac35f201017fc54bea9f0', '75dbb44a7fead5f130cba2a22e75cbca'] },
       'hudson': { name: 'Hudson', county: 'Pasco', shop: 'port-richey', file: 'City-Hudson.dc.html', noLocal: true, distance: 'About 15 minutes from our Port Richey shop',
         intro: 'Building signs, window graphics, boat wraps and car wraps for Hudson and Bayonet Point, from US-19 to the waterfront.',
         areas: ['US-19', 'Bayonet Point', 'SR 52', 'Hudson Avenue'],
         nearby: ['Port Richey', 'Spring Hill', 'New Port Richey', 'Shady Hills'],
+        about: ["Hudson and Bayonet Point sit right on the Gulf, so a lot of our work here is boats, marine businesses and the shops along US-19. Salt air and strong sun are hard on signs and wraps, so we use outdoor-rated vinyl and laminates made to hold up.", "The medical offices around Bayonet Point and the plazas on US-19 and SR 52 keep us busy with window graphics, building signs and directional signs. We've also wrapped cars for Hudson drivers, like a black hood wrap on a Camaro."],
+        popular: [{"t": "Boat wraps & registration numbers", "d": "Full or partial boat wraps, graphics and numbers that meet Florida rules.", "f": "Boat-Wraps.dc.html"}, {"t": "Window graphics", "d": "Hours, logos, perforated film and frosted privacy film for storefronts and offices.", "f": "Window-Graphics.dc.html"}, {"t": "Building signs", "d": "Signs for plazas and stand-alone buildings on US-19 and SR 52.", "f": "Business-Signs.dc.html"}, {"t": "Car wraps", "d": "Hood, roof and full color change wraps for your own car.", "f": "Car-Wraps.dc.html"}],
+        permit: "Hudson and Bayonet Point are unincorporated Pasco County, so permits for exterior signs go through Pasco County. We prepare the drawings and file them for you.",
+        faqx: [{"q": "Do you wrap boats from Hudson?", "a": "Yes. We do full and partial boat wraps, graphics and registration numbers. Bring the boat to our Port Richey shop, about 15 minutes south on US-19."}, {"q": "How do I make a wrap last near the water?", "a": "Rinse off salt after trips, park in the shade when you can and skip pressure washing up close. We use cast vinyl and laminate made for sun and salt."}],
         work: ['0427d218c27157dd1fdfbd825ee4135e', '5572b28907a156632e1d128c73142dba', '3d3be537c955e6b03114d58b028844fd', 'd7b017a18c5f35fc465080b7dda8b1b0'] },
       'spring-hill': { name: 'Spring Hill', county: 'Hernando', shop: 'port-richey', file: 'City-Spring-Hill.dc.html', noLocal: true, distance: 'About 25 minutes from our Port Richey shop',
         intro: 'Window graphics, building signs and vehicle wraps for Spring Hill businesses, from US-19 to Spring Hill Drive and Mariner Boulevard.',
         areas: ['US-19', 'Spring Hill Drive', 'Mariner Boulevard', 'County Line Road'],
         nearby: ['Hudson', 'Weeki Wachee', 'Brooksville', 'Port Richey'],
+        about: ["Spring Hill is the biggest community in Hernando County, and most of its businesses sit along US-19, Spring Hill Drive and Mariner Boulevard. Many are contractors, home service companies and family shops that grow by word of mouth.", "For them, a wrapped work truck and clear window graphics often bring in more calls than ads do. We also make building signs, banners and yard signs for new openings and events."],
+        popular: [{"t": "Work truck lettering & wraps", "d": "Lettering, partial wraps and full wraps for trucks, vans and trailers.", "f": "Commercial-Vehicle-Wraps.dc.html"}, {"t": "Window graphics", "d": "Logos, hours and promos for storefront windows on US-19 and Mariner Boulevard.", "f": "Window-Graphics.dc.html"}, {"t": "Building signs", "d": "Wall signs, cabinet signs and channel letters for your building.", "f": "Business-Signs.dc.html"}, {"t": "Yard signs & banners", "d": "Yard signs for contractors and banners for grand openings and events.", "f": "Banners-Flags.dc.html"}],
+        permit: "Spring Hill is unincorporated Hernando County, so sign permits go through Hernando County, not Pasco. We handle Hernando County permits too.",
+        faqx: [{"q": "Do you come to Spring Hill, or do I come to you?", "a": "Both. Our crew installs signs and window graphics on site in Spring Hill. Vehicles are wrapped at our Port Richey shop, about 25 minutes south on US-19."}, {"q": "Can you letter my whole fleet the same way?", "a": "Yes. We design once and apply the same look to every truck, van or trailer, so your fleet matches."}],
         work: ['be60f04d14957e31b6d0607ff2269cd0', 'c367a5e6b5e34e6bfe61d61b51d1c52e', '6ccd33fa1f30a3d897309ab5a5c9c819', '0379af1112497d904ec5f576ce4e6e96'] },
       'odessa': { name: 'Odessa', county: 'Hillsborough', shop: 'tampa', file: 'City-Odessa.dc.html', noLocal: true, distance: 'About 20 minutes from our Tampa shop',
         intro: 'Vehicle wraps, banners and business signs for Odessa, from Gunn Highway to SR 54 and the Suncoast Parkway.',
         areas: ['Gunn Highway', 'SR 54', 'Keystone', 'Van Dyke Road'],
         nearby: ['Trinity', 'Lutz', 'Citrus Park', 'Westchase'],
+        about: ["Odessa is a mix of lakes, horse farms and growing neighborhoods along Gunn Highway and SR 54. Many businesses here are contractors, landscapers, pool companies and trades that work out of trucks and trailers.", "That's why most of our Odessa work is trailer wraps, truck lettering and banners. We also wrap and letter boats for the lakes around Keystone."],
+        popular: [{"t": "Truck & trailer wraps", "d": "Wraps and lettering for work trucks and trailers that are on the road all day.", "f": "Commercial-Vehicle-Wraps.dc.html"}, {"t": "Banners", "d": "Vinyl and mesh banners for events, job sites and grand openings.", "f": "Banners-Flags.dc.html"}, {"t": "Boat wraps", "d": "Wraps, graphics and registration numbers for lake and Gulf boats.", "f": "Boat-Wraps.dc.html"}, {"t": "Building signs", "d": "Signs for shops and offices on Gunn Highway and SR 54.", "f": "Business-Signs.dc.html"}],
+        permit: "Most of Odessa is unincorporated Hillsborough County, but the north side is in Pasco County. Which county handles your sign permit depends on your address. We check and file with the right one.",
+        faqx: [{"q": "Which of your shops is closer to Odessa?", "a": "Our Tampa shop at 3903 Northdale Blvd is about 20 minutes away. Our Port Richey shop is about 25 minutes up SR 54."}, {"q": "Can you print a big banner fast?", "a": "Yes. Banners are usually ready in 1–3 business days, and rush is available."}],
         work: ['aac65a0cf9ee229893a9262c630aa944', '2c746e6c4ffeded5659bb31e300b7c67', '31f16217b35a20b3dc14de5ec07db790', '2bc59a3657b701bbb1cbc0b087066e51'] },
       'tarpon-springs': { name: 'Tarpon Springs', county: 'Pinellas', shop: 'port-richey', file: 'City-Tarpon-Springs.dc.html', noLocal: true, distance: 'About 20 minutes from our Port Richey shop',
         intro: 'Building signs, boat wraps and vehicle wraps for Tarpon Springs, from the Sponge Docks to downtown Tarpon Avenue and US-19.',
         areas: ['Sponge Docks', 'Downtown (Tarpon Avenue)', 'US-19', 'Alt. US-19'],
         nearby: ['Palm Harbor', 'Holiday', 'Trinity', 'Dunedin'],
+        about: ["Tarpon Springs is known for its Sponge Docks, Greek restaurants and working boats. Shops downtown and at the docks want signs with character, and boat owners need graphics that hold up to salt water.", "Along US-19 and Alt. US-19, we make building signs, window graphics and fleet graphics for businesses that serve all of north Pinellas."],
+        popular: [{"t": "Boat wraps & graphics", "d": "Wraps, lettering and registration numbers for fishing and charter boats.", "f": "Boat-Wraps.dc.html"}, {"t": "Storefront & building signs", "d": "Signs for downtown shops, restaurants and US-19 plazas.", "f": "Business-Signs.dc.html"}, {"t": "Window graphics", "d": "Logos, hours and promos for storefront windows.", "f": "Window-Graphics.dc.html"}, {"t": "Van & truck wraps", "d": "Fleet graphics for delivery vans, service trucks and tour vehicles.", "f": "Commercial-Vehicle-Wraps.dc.html"}],
+        permit: "Tarpon Springs is its own city, so signs inside city limits are permitted through the City of Tarpon Springs. Downtown and the Sponge Docks area can have extra design rules, so we check those before we design.",
+        faqx: [{"q": "Do you wrap boats from Tarpon Springs?", "a": "Yes. We do boat wraps, lettering and registration numbers. Bring the boat to our Port Richey shop, about 20 minutes north on US-19."}, {"q": "Can you match the look of a historic downtown building?", "a": "Yes. We design to the look of your building and the city's rules, and we show you a proof before anything is made."}],
         work: ['653d5c533618ba385428442278f22b26', 'b7dd7cfeab907461afc29989841a50c4', '1146554cde15943823eb9bb623460a23', '9e472123707ac35f201017fc54bea9f0'] },
       'clearwater': { name: 'Clearwater', county: 'Pinellas', shop: 'port-richey', file: 'City-Clearwater.dc.html', distance: 'About 40 minutes from our Port Richey shop',
         intro: 'Building signs, fleet wraps and window graphics for Clearwater businesses, from the beach to US-19.',
@@ -224,6 +272,11 @@ class Component extends DCLogic {
       c0.file === 'City-Port-Richey.dc.html' ? { q: 'Do you serve New Port Richey?', a: 'Yes. Our Port Richey shop is minutes from New Port Richey, and we install signs and wraps for businesses all over New Port Richey, Holiday and Trinity.' } : null,
       { q: 'Can you come measure my location?', a: 'Yes. We offer a free on-site consultation and measure for ' + c.name + ' businesses.' }
     ];
+    if (c0.faqx) { raw0 = c0.faqx.concat([raw0[0], { q: 'Who handles sign permits in ' + c.name + '?', a: c0.permit }, raw0[raw0.length - 1]]); }
+    c.hasAbout = !!c0.about;
+    c.aboutP = c0.about || [];
+    c.popular = (c0.popular || []).map(function (x) { return { t: x.t, d: x.d, href: x.f }; });
+    c.permitText = c0.permit || '';
     var raw = raw0.filter(Boolean);
     var faqs = raw.map(function (f, i) {
       var open = self.state.open === i;
